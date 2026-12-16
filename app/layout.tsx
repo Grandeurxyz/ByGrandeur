@@ -1,10 +1,10 @@
 
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Nav from "./components/Nav";
 
-const sans = Onest({
+const sans = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
