@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import MetalText from "./MetalText";
+import { preload } from "react-dom";
+import { motion, MotionConfig } from "framer-motion";
+import LogoReveal from "./LogoReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const INTRO = "An independent creative studio making things at the intersection of art, design and code.";
@@ -17,6 +18,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export default function Hero() {
+  preload("/bygrandeur.svg", { as: "image" });
   const nameRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,9 +29,7 @@ export default function Hero() {
 
     const update = () => {
       raf = 0;
-      // Pull the subtext up under the name
       name.style.marginBottom = `${-name.offsetHeight * OVERLAP}px`;
-      // Shrink slightly as you scroll
       const p = clamp(window.scrollY / (window.innerHeight * SHRINK_OVER));
       name.style.transform = `scale(${1 - (1 - SHRUNK) * ease(p)})`;
     };
@@ -41,7 +41,7 @@ export default function Hero() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    const ro = new ResizeObserver(schedule); // catches the name finishing loading
+    const ro = new ResizeObserver(schedule);
     ro.observe(name);
 
     return () => {
@@ -53,34 +53,34 @@ export default function Hero() {
   }, []);
 
   return (
-    <section
-      id="home"
-      className="relative isolate flex w-full flex-col overflow-x-clip bg-black px-3 pb-2 pt-2 md:px-7 md:pb-4 md:pt-5"
-    >
-      {/* Name: pinned to the top while the home section is on screen, then scrolls away with it */}
-      <div
-        ref={nameRef}
-        style={{ transformOrigin: "top left" }}
-        className="sticky top-0 z-30 -mx-3 w-screen max-w-none shrink-0 self-start md:-ml-[2.5vw] md:-mt-[1.5vw] md:mx-0 md:w-[58vw] md:max-w-[1150px]"
+    <MotionConfig reducedMotion="user">
+      <section
+        id="home"
+        className="relative isolate flex w-full flex-col overflow-x-clip bg-black px-3 pb-2 pt-2 md:px-7 md:pb-4 md:pt-5"
       >
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.1 }}
+        <div
+          ref={nameRef}
+          style={{ transformOrigin: "top left" }}
+          className="sticky top-0 z-30 -mx-3 w-screen max-w-none shrink-0 self-start md:-ml-[2.5vw] md:-mt-[1.5vw] md:mx-0 md:w-[58vw] md:max-w-[1150px]"
         >
-          <MetalText src="/bygrandeur.svg" label="ByGrandeur" className="w-full" />
-        </motion.div>
-      </div>
+          <LogoReveal />
+        </div>
 
-      {/* Subtext: big, sits under the name */}
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: EASE, delay: 0.5 }}
-        className="relative z-10 break-words font-medium leading-[0.98] tracking-tight text-neutral-100 [font-size:min(12.5vw,10svh)] md:[font-size:min(9.5vw,13svh)]"
-      >
-        {INTRO}
-      </motion.p>
-    </section>
+        <p className="relative z-10 break-words font-medium leading-[0.98] tracking-tight text-neutral-100 [font-size:min(12.5vw,10svh)] md:[font-size:min(9.5vw,13svh)]">
+          {INTRO.split(" ").map((word, i) => (
+            <span key={i}>
+              <motion.span
+                className="inline-block"
+                initial={{ opacity: 0, y: "0.25em" }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: EASE, delay: 0.9 + i * 0.05 }}
+              >
+                {word}
+              </motion.span>{" "}
+            </span>
+          ))}
+        </p>
+      </section>
+    </MotionConfig>
   );
 }
