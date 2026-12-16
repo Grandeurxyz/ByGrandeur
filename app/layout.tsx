@@ -1,9 +1,10 @@
+
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 import Nav from "./components/Nav";
 
-const sans = Manrope({
+const sans = Onest({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
@@ -11,7 +12,8 @@ const sans = Manrope({
 
 export const metadata: Metadata = {
   title: "ByGrandeur",
-  description: "An independent creative studio making things at the intersection of art, design and code.",
+  description:
+    "An independent creative studio making things at the intersection of art, design and code.",
 };
 
 export const viewport: Viewport = {
