@@ -4,7 +4,6 @@ import Hero from "./components/Hero";
 import Gallery from "./components/Gallery";
 import HazardTape from "./components/HazardTape";
 
-
 function getGalleryImages(): string[] {
   const dir = path.join(process.cwd(), "public", "gallery");
   try {
@@ -24,8 +23,7 @@ export default function Page() {
   return (
     <main className="bg-black">
       <Hero />
-            <HazardTape />
-
+      <HazardTape lift={18} />
       <Gallery images={images} />
     </main>
   );

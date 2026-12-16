@@ -55,7 +55,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-x-clip bg-black px-3 pb-10 pt-2 md:px-7 md:pb-14 md:pt-5"
+      className="relative isolate flex w-full flex-col overflow-x-clip bg-black px-3 pb-2 pt-2 md:px-7 md:pb-4 md:pt-5"
     >
       {/* Name: pinned to the top while the home section is on screen, then scrolls away with it */}
       <div
@@ -72,7 +72,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Subtext: big, fills the screen, sits under the name */}
+      {/* Subtext: big, sits under the name */}
       <motion.p
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
