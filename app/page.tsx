@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import Hero from "./components/Hero";
 import Gallery from "./components/Gallery";
+import HazardTape from "./components/HazardTape";
+
 
 function getGalleryImages(): string[] {
   const dir = path.join(process.cwd(), "public", "gallery");
@@ -22,6 +24,8 @@ export default function Page() {
   return (
     <main className="bg-black">
       <Hero />
+            <HazardTape />
+
       <Gallery images={images} />
     </main>
   );
