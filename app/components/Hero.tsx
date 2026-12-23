@@ -1,5 +1,5 @@
 "use client";
-
+import Recorder from "./Recorder";
 import { useEffect, useRef } from "react";
 import { preload } from "react-dom";
 import { motion, MotionConfig } from "framer-motion";
@@ -54,6 +54,7 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Recorder />
       <section
         id="home"
         className="relative isolate flex w-full flex-col overflow-x-clip bg-black px-3 pb-2 pt-2 md:px-7 md:pb-4 md:pt-5"
