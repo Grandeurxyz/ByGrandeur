@@ -6,6 +6,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TITLE = "";
 
+const ARROW =
+  "flex h-12 w-16 items-center justify-center text-lg text-neutral-200 transition-colors hover:bg-neutral-800 hover:text-white";
+
 export default function Gallery({ images }: { images: string[] }) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<number | null>(null);
@@ -47,42 +50,25 @@ export default function Gallery({ images }: { images: string[] }) {
   if (images.length === 0) return null;
 
   return (
-    <section id="foundry" className="relative z-10 rounded-t-[2.5rem] bg-black px-4 pb-24 pt-32 shadow-[0_-30px_80px_rgba(0,0,0,0.9)] md:px-10">
-      <div className="mx-auto mb-16 max-w-6xl md:mb-24">
+    <section id="foundry" className="relative z-10 rounded-t-[2.5rem] bg-black px-4 pb-24 pt-24 shadow-[0_-30px_80px_rgba(0,0,0,0.9)] md:px-10 md:pt-32">
+      <div className="mb-12 md:mb-16">
         <motion.div
           initial={reduce ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: false, amount: 0.6 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="mb-4 flex items-center justify-between text-xs uppercase tracking-[0.3em] text-neutral-500"
+          className="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-neutral-500"
         >
           <span>Selected work</span>
           <span>{String(images.length).padStart(2, "0")} pieces</span>
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, amount: 0.6 }}
-          transition={{ staggerChildren: 0.05 }}
-          aria-label={TITLE}
-          className="flex overflow-hidden font-[family-name:var(--font-display)] text-6xl font-semibold leading-[1.05] tracking-wide text-neutral-200 md:text-8xl"
-        >
-          {TITLE.split("").map((ch, i) => (
-            <motion.span
-              key={i}
-              aria-hidden="true"
-              variants={{
-                hidden: reduce ? {} : { y: "110%", opacity: 0 },
-                show: { y: "0%", opacity: 1 },
-              }}
-              transition={{ duration: 0.9, ease: EASE }}
-              className="inline-block"
-            >
-              {ch}
-            </motion.span>
-          ))}
-        </motion.div>
+        {/* Shows only if you give TITLE some text. Same size as the other pages. */}
+        {TITLE && (
+          <h2 className="mt-4 font-[family-name:var(--font-display)] text-6xl font-semibold leading-none tracking-tighter text-neutral-100 md:text-8xl">
+            {TITLE}
+          </h2>
+        )}
 
         <motion.div
           initial={reduce ? false : { scaleX: 0 }}
@@ -90,11 +76,11 @@ export default function Gallery({ images }: { images: string[] }) {
           viewport={{ once: false, amount: 0.6 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}
           style={{ transformOrigin: "left" }}
-          className="mt-6 h-px w-full bg-gradient-to-r from-neutral-400 via-neutral-700 to-transparent"
+          className="mt-4 h-px w-full bg-neutral-800"
         />
       </div>
 
-      <div className="mx-auto max-w-6xl columns-2 gap-4 md:columns-3">
+      <div className="columns-2 gap-4 md:columns-3">
         {images.map((src, i) => (
           <motion.div
             key={src}
@@ -112,7 +98,8 @@ export default function Gallery({ images }: { images: string[] }) {
               <button
                 type="button"
                 onClick={() => open(i)}
-                className="relative block w-full cursor-zoom-in overflow-hidden rounded-[4px] bg-neutral-900 transition-[border-radius] duration-700 ease-out group-hover:rounded-[32px]"
+                aria-label={`Open piece ${i + 1}`}
+                className="relative block w-full cursor-zoom-in overflow-hidden rounded-[4px] bg-neutral-900"
               >
                 <motion.img
                   layoutId={`g-${i}`}
@@ -122,7 +109,6 @@ export default function Gallery({ images }: { images: string[] }) {
                   style={{ borderRadius: 4 }}
                   className="block h-auto w-full brightness-75 transition-[filter] duration-700 group-hover:brightness-105"
                 />
-
                 <span className="pointer-events-none absolute bottom-3 left-3 translate-y-2 text-[10px] uppercase tracking-[0.3em] text-white/0 transition-all duration-500 group-hover:translate-y-0 group-hover:text-white/80">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -155,7 +141,7 @@ export default function Gallery({ images }: { images: string[] }) {
               exit={active === shared ? undefined : { opacity: 0 }}
               transition={{ duration: 0.5, ease: EASE }}
               style={{ borderRadius: 4 }}
-              className="relative h-auto max-h-[80vh] w-auto max-w-[90vw] object-contain shadow-[0_30px_80px_rgba(0,0,0,0.8)]"
+              className="relative h-auto max-h-[72vh] w-auto max-w-[calc(100vw-2rem)] object-contain shadow-[0_30px_80px_rgba(0,0,0,0.8)] md:max-w-[calc(100vw-5rem)]"
             />
 
             <motion.div
@@ -163,35 +149,29 @@ export default function Gallery({ images }: { images: string[] }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4, delay: 0.15 }}
-              className="pointer-events-none absolute inset-0 text-sm uppercase tracking-[0.25em] text-neutral-300"
+              className="pointer-events-none absolute inset-0"
             >
               <button
                 type="button"
                 onClick={close}
-                className="pointer-events-auto absolute right-6 top-6 px-2 py-1 transition-colors hover:text-white"
+                className="pointer-events-auto absolute right-4 top-6 text-xs uppercase tracking-[0.3em] text-neutral-300 transition-colors hover:text-white md:right-10"
               >
                 Close
               </button>
 
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                className="pointer-events-auto absolute left-4 top-1/2 -translate-y-1/2 px-3 py-2 transition-colors hover:text-white md:left-8"
-              >
-                ← Prev
-              </button>
-
-              <button
-                type="button"
-                onClick={() => go(1)}
-                className="pointer-events-auto absolute right-4 top-1/2 -translate-y-1/2 px-3 py-2 transition-colors hover:text-white md:right-8"
-              >
-                Next →
-              </button>
-
-              <span className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs text-neutral-400">
-                {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
-              </span>
+              <div className="absolute bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
+                <span className="whitespace-nowrap text-xs tracking-[0.3em] text-neutral-400">
+                  {String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+                </span>
+                <div className="pointer-events-auto flex divide-x divide-neutral-700 overflow-hidden rounded-full bg-black/80">
+                  <button type="button" onClick={() => go(-1)} aria-label="Previous image" className={ARROW}>
+                    ←
+                  </button>
+                  <button type="button" onClick={() => go(1)} aria-label="Next image" className={ARROW}>
+                    →
+                  </button>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         )}
