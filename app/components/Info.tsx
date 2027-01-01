@@ -9,7 +9,7 @@ const TITLE = "INFO";
 const YEAR = new Date().getFullYear();
 
 const INTRO =
-  "Grandeur is built around the simple joy of making things. A space to explore ideas, experiment across mediums and bring interesting things to life.";
+  "ByGrandeur is built around the simple joy of making things. A space to explore ideas, experiment across mediums and bring interesting things to life.";
 
 const OPEN = "Open to collaborations, commissions and good ideas.";
 
