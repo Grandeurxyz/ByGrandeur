@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 import { preload } from "react-dom";
 import { motion, MotionConfig } from "framer-motion";
 import LogoReveal from "./LogoReveal";
+import Showcase, { type ShowcaseItem } from "./Showcase";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const INTRO = "An independent creative studio making things at the intersection of art, design and code.";
 
 /* ---------- Tuning knobs ---------- */
-const OVERLAP = 0.1; // how far the name sits over the subtext on first load
 const SHRUNK = 0.6; // size of the name once you have scrolled (1 = unchanged)
 const SHRINK_OVER = 0.3; // screen heights of scrolling it takes to shrink
 /* ---------------------------------- */
@@ -17,7 +17,7 @@ const SHRINK_OVER = 0.3; // screen heights of scrolling it takes to shrink
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export default function Hero() {
+export default function Hero({ items }: { items: ShowcaseItem[] }) {
   preload("/bygrandeur.svg", { as: "image" });
   const nameRef = useRef<HTMLDivElement>(null);
 
@@ -29,7 +29,6 @@ export default function Hero() {
 
     const update = () => {
       raf = 0;
-      name.style.marginBottom = `${-name.offsetHeight * OVERLAP}px`;
       const p = clamp(window.scrollY / (window.innerHeight * SHRINK_OVER));
       name.style.transform = `scale(${1 - (1 - SHRUNK) * ease(p)})`;
     };
@@ -41,14 +40,11 @@ export default function Hero() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    const ro = new ResizeObserver(schedule);
-    ro.observe(name);
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      ro.disconnect();
     };
   }, []);
 
@@ -57,17 +53,20 @@ export default function Hero() {
       <Recorder />
       <section
         id="home"
-        className="relative isolate flex w-full flex-col overflow-x-clip bg-black px-3 pb-2 pt-2 md:px-7 md:pb-4 md:pt-5"
+        className="relative isolate flex h-[100svh] min-h-[36rem] w-full flex-col justify-between gap-5 overflow-x-clip bg-black px-4 pb-24 pt-4 md:gap-6 md:px-10 md:pt-6"
       >
+        {/* Logo size: change w-[70vw] (mobile) and md:w-[34vw] (desktop) */}
         <div
           ref={nameRef}
           style={{ transformOrigin: "top left" }}
-          className="sticky top-0 z-30 -mx-3 w-screen max-w-none shrink-0 self-start md:-ml-[2.5vw] md:-mt-[1.5vw] md:mx-0 md:w-[58vw] md:max-w-[1150px]"
+          className="sticky top-4 z-30 w-[70vw] shrink-0 self-start md:w-[34vw] md:max-w-[560px]"
         >
           <LogoReveal />
         </div>
 
-        <p className="relative z-10 break-words font-medium leading-[0.98] tracking-tight text-neutral-100 [font-size:min(12.5vw,10svh)] md:[font-size:min(9.5vw,13svh)]">
+        <Showcase items={items} />
+
+        <p className="relative z-10 max-w-3xl break-words text-2xl font-medium leading-snug tracking-tight text-neutral-100 md:text-3xl lg:text-4xl">
           {INTRO.split(" ").map((word, i) => (
             <span key={i}>
               <motion.span
